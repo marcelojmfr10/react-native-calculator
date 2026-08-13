@@ -1,72 +1,93 @@
 import CalculatorButton from "@/components/CalculatorButton";
 import ThemeText from "@/components/ThemeText";
 import { Colors } from "@/constants/Colors";
+import { useCalculator } from "@/hooks/useCalculator";
 import { globalStyles } from "@/styles/global-styles";
 import { View } from "react-native";
 
 export default function CalculatorApp() {
+  const {
+    formula,
+    prevNumber,
+    buildNumber,
+    clean,
+    deleteLast,
+    divideOperation,
+    toggleSign,
+    multiplyOperation,
+    subtractOperation,
+    addOperation,
+    calculateSubResult,
+    calculateResult,
+  } = useCalculator();
+
   return (
     <View style={globalStyles.calculatorContainer}>
       <View style={{ paddingHorizontal: 30, paddingBottom: 20 }}>
-        <ThemeText variant="h1">50 x 5000</ThemeText>
-        <ThemeText variant="h2">250</ThemeText>
+        <ThemeText variant="h1">{formula}</ThemeText>
+
+        {formula === prevNumber ? (
+          <ThemeText variant="h2"> </ThemeText>
+        ) : (
+          <ThemeText variant="h2">{prevNumber}</ThemeText>
+        )}
       </View>
 
       <View style={globalStyles.row}>
         <CalculatorButton
           blackText
           color={Colors.lightGray}
-          onPress={() => console.log("C")}
+          onPress={clean}
           label="C"
         />
         <CalculatorButton
           blackText
           color={Colors.lightGray}
-          onPress={() => console.log("+/-")}
+          onPress={toggleSign}
           label="+/-"
         />
         <CalculatorButton
           blackText
           color={Colors.lightGray}
-          onPress={() => console.log("del")}
+          onPress={deleteLast}
           label="del"
         />
         <CalculatorButton
           color={Colors.orange}
-          onPress={() => console.log("÷")}
+          onPress={divideOperation}
           label="÷"
         />
       </View>
 
       <View style={globalStyles.row}>
-        <CalculatorButton onPress={() => console.log("7")} label="7" />
-        <CalculatorButton onPress={() => console.log("8")} label="8" />
-        <CalculatorButton onPress={() => console.log("9")} label="9" />
+        <CalculatorButton onPress={() => buildNumber("7")} label="7" />
+        <CalculatorButton onPress={() => buildNumber("8")} label="8" />
+        <CalculatorButton onPress={() => buildNumber("9")} label="9" />
         <CalculatorButton
           color={Colors.orange}
-          onPress={() => console.log("x")}
+          onPress={multiplyOperation}
           label="x"
         />
       </View>
 
       <View style={globalStyles.row}>
-        <CalculatorButton onPress={() => console.log("")} label="4" />
-        <CalculatorButton onPress={() => console.log("8")} label="5" />
-        <CalculatorButton onPress={() => console.log("9")} label="6" />
+        <CalculatorButton onPress={() => buildNumber("4")} label="4" />
+        <CalculatorButton onPress={() => buildNumber("5")} label="5" />
+        <CalculatorButton onPress={() => buildNumber("6")} label="6" />
         <CalculatorButton
           color={Colors.orange}
-          onPress={() => console.log("-")}
+          onPress={subtractOperation}
           label="-"
         />
       </View>
 
       <View style={globalStyles.row}>
-        <CalculatorButton onPress={() => console.log("")} label="1" />
-        <CalculatorButton onPress={() => console.log("8")} label="2" />
-        <CalculatorButton onPress={() => console.log("9")} label="3" />
+        <CalculatorButton onPress={() => buildNumber("1")} label="1" />
+        <CalculatorButton onPress={() => buildNumber("2")} label="2" />
+        <CalculatorButton onPress={() => buildNumber("3")} label="3" />
         <CalculatorButton
           color={Colors.orange}
-          onPress={() => console.log("-")}
+          onPress={addOperation}
           label="+"
         />
       </View>
@@ -74,12 +95,12 @@ export default function CalculatorApp() {
       <View style={globalStyles.row}>
         <CalculatorButton
           doubleSize
-          onPress={() => console.log("")}
+          onPress={() => buildNumber("0")}
           label="0"
         />
-        <CalculatorButton onPress={() => console.log("8")} label="." />
+        <CalculatorButton onPress={() => buildNumber(".")} label="." />
         <CalculatorButton
-          onPress={() => console.log("-")}
+          onPress={calculateResult}
           label="="
           color={Colors.orange}
         />
